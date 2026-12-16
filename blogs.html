@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Joti+One&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <!--=============== CSS ===============-->
+  <link rel="stylesheet" href="assets/css/blogs.css?v=4">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <!--=============== FAVICON ===============-->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/snowflake.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/kingdom.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/kingdom.png">
+  <!--=============== SNOW FALL ===============-->
+  <script src="assets/js/snowfall.js" defer></script>
+
+  <title>Blogs</title>
+</head>
+
+<body>
+  <!--=============== SNOW FALL ===============-->
+            <div class="snow-fall"></div>
+
+  <header class="header">
+    <nav class="nav">
+      <a class="nav__logo" href="index.html">
+        <img src="assets/img/kingdom.png" alt="">
+        Snow Kingdom
+      </a>
+
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html#hero">Home</a></li>
+        <li><a class="nav__link" href="prices.html">Prices</a></li>
+        <li><a class="nav__link" href="index.html#activites">Activities</a></li>
+        <li><a class="nav__link" href="index.html#gallery">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!--=============== MOBILE BOTTOM NAV ===============-->
+  <div class="mobile-bottom-nav">
+    <a href="index.html#hero" aria-label="Home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="prices.html" aria-label="Prices"><i class="fa-solid fa-ticket"></i><span>Prices</span></a>
+    <a href="index.html#activites" aria-label="Activities"><i class="fa-solid fa-snowman"></i><span>Activities</span></a>
+    <a href="index.html#gallery" aria-label="Gallery"><i class="fa-solid fa-images"></i><span>Gallery</span></a>
+  </div>
+
+  <main class="main page">
+    <div class="container">
+      <h2 class="page__title">Blogs</h2>
+
+      <section class="blog-grid" id="blogGrid"></section>
+
+      <div class="more-wrap">
+        <button class="btn-more" id="viewMoreBtn">View More</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+
+    const BLOGS = [
+      { enabled: true,  title:"ARTICLE NO#1", desc:"Our First Article, See more...", img:"assets/img/Gallery-1.webp", date:"Jan 2026", tags:["Snow","Weekend","Family"], url:"article.html" },
+      { enabled: true,  title:"Here is the title", desc:"Here is the description... here is the description...", img:"assets/img/Gallery-2.webp", date:"Jan 2026", tags:["Ice","Skating","Fun"], url:"blog-2.html" },
+      { enabled: true,  title:"Here is the title", desc:"Here is the description... here is the description...", img:"assets/img/Gallery-3.webp", date:"Jan 2026", tags:["Family","Kids","Photos"], url:"blog-3.html" },
+      { enabled: true, title:"Here is the title", desc:"Here is the description... here is the description...", img:"assets/img/Gallery-4.webp", date:"Jan 2026", tags:["Fun","Sliding","Donut"], url:"blog-4.html" },
+      { enabled: true, title:"Here is the title", desc:"Here is the description... here is the description...", img:"assets/img/Gallery-5.webp", date:"Jan 2026", tags:["Slides","Ski","Adventure"], url:"blog-5.html" },
+      { enabled: true, title:"Here is the title", desc:"Here is the description... here is the description...", img:"assets/img/Gallery-6.webp", date:"Jan 2026", tags:["Kids","Tickets","Tips"], url:"blog-6.html" },
+
+      { enabled: true,  title:"New Blog Title", desc:"More content loaded without a new page, smooth and clean.", img:"assets/img/Gallery-2.webp", date:"Feb 2026", tags:["Update","News","Events"], url:"blog-7.html" },
+      { enabled: true,  title:"New Blog Title", desc:"You can keep adding as many as you want in this array.", img:"assets/img/Gallery-3.webp", date:"Feb 2026", tags:["News","Behind Scenes","Build"], url:"blog-8.html" },
+      { enabled: true,  title:"New Blog Title", desc:"This is the third card that loads when you press View More.", img:"assets/img/Gallery-1.webp", date:"Feb 2026", tags:["Tips","Safety","Warm"], url:"blog-9.html" }
+    ];
+
+    const grid = document.getElementById("blogGrid");
+    const btn = document.getElementById("viewMoreBtn");
+
+    const isMobile = window.matchMedia("(max-width: 620px)").matches;
+    const INITIAL_COUNT = isMobile ? 3 : 6;
+    const LOAD_STEP = 3;
+
+    const ENABLED_BLOGS = BLOGS.filter(b => b.enabled);
+
+    let shown = 0;
+
+    const ARROW_SVG = `
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12L12 4M12 4H6M12 4V10" />
+      </svg>`;
+
+    function cardHTML(item){
+      const href = item.url || "#";
+      return `
+        <a class="card-link fade-in" href="${href}">
+          <article class="blog-card">
+            <div class="blog-thumb">
+              <img src="${item.img}" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="blog-body">
+              <h3 class="blog-title">${item.title}</h3>
+              <p class="blog-desc">${item.desc}</p>
+              <div class="blog-foot">
+                <span class="blog-date">${item.date}</span>
+                <span class="blog-arrow" aria-hidden="true">${ARROW_SVG}${ARROW_SVG}</span>
+              </div>
+            </div>
+          </article>
+        </a>
+      `;
+    }
+
+    function renderMore(count){
+      const slice = ENABLED_BLOGS.slice(shown, shown + count);
+      slice.forEach(item => grid.insertAdjacentHTML("beforeend", cardHTML(item)));
+      shown += slice.length;
+
+      if (shown >= ENABLED_BLOGS.length){
+        btn.disabled = true;
+        btn.textContent = "No More Posts";
+      }
+    }
+
+    renderMore(INITIAL_COUNT);
+    btn.addEventListener("click", () => renderMore(LOAD_STEP));
+  </script>
+</body>
+</html>

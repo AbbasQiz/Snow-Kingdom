@@ -1,0 +1,151 @@
+/* =========================================================================
+   nav.css: shared navbar look for every page.
+
+   Loaded LAST on each page so it overrides the older per-page nav styles.
+   It only changes how the bars look (surface, type, hover/active states).
+   Each page keeps its own positioning (fixed on home/prices, scrolling
+   away on blogs/article).
+   ========================================================================= */
+
+/* ---------- Top bar ---------- */
+.header .nav{
+  height: 3.6rem;
+  padding: 0 .6rem 0 1.25rem;
+  border-radius: .5rem;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)),
+    rgba(11, 41, 98, 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.10),
+    0 10px 30px rgba(3, 12, 35, 0.35);
+}
+
+/* Logo keeps the brand typeface */
+.header .nav__logo{
+  font-family: 'Joti One', serif;
+  font-size: 1.15rem;
+  letter-spacing: .01em;
+  gap: .6rem;
+  color: #fff;
+}
+.header .nav__logo img,
+.header .nav__logo-img{
+  width: 2.1rem;
+  height: 2.1rem;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+}
+
+/* Links: clean sans, soft pills instead of the old dot marker */
+.header .nav__list{
+  column-gap: .2rem;
+}
+.header .nav__list .nav__link{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: .5rem 1rem;
+  border-radius: .5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: .86rem;
+  font-weight: 500;
+  letter-spacing: .015em;
+  text-transform: none;
+  color: rgba(255,255,255,0.72);
+  opacity: 1;
+  transition: color .2s ease, background-color .2s ease;
+}
+.header .nav__list .nav__link:hover{
+  color: #fff;
+  background: rgba(255,255,255,0.07);
+}
+.header .nav__list .nav__link.active-link{
+  color: #fff;
+  background: rgba(255,255,255,0.13);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10);
+}
+.header .nav__list .nav__link.active-link::before{
+  display: none;
+}
+
+/* Back button (article) as a matching square icon button */
+.header .nav > a.nav__link,
+.header .nav__back{
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: .5rem;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  opacity: 1;
+  transition: background-color .2s ease, color .2s ease, transform .15s ease;
+}
+.header .nav > a.nav__link:hover,
+.header .nav__back:hover{
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  transform: none;
+}
+
+/* ---------- Mobile bottom bar ---------- */
+@media screen and (max-width: 767px){
+  .header .nav{
+    height: 3.5rem;
+    padding: 0 .5rem 0 1rem;
+  }
+
+  .mobile-bottom-nav{
+    height: auto;
+    padding: .45rem .5rem;
+    border-radius: .5rem;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)),
+      rgba(11, 41, 98, 0.85);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.10),
+      0 12px 32px rgba(3, 12, 35, 0.45);
+    justify-content: space-between;
+  }
+
+  .mobile-bottom-nav a{
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+    padding: .5rem 0 .4rem;
+    border-radius: .5rem;
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.62);
+    transition: color .2s ease, background-color .2s ease;
+  }
+
+  .mobile-bottom-nav a span{
+    font-family: 'Poppins', sans-serif;
+    font-size: .62rem;
+    font-weight: 500;
+    letter-spacing: .03em;
+    line-height: 1;
+  }
+
+  .mobile-bottom-nav a:active{
+    background: rgba(255,255,255,0.06);
+  }
+
+  .mobile-bottom-nav a.active-link,
+  .mobile-bottom-nav a[aria-current="page"]{
+    color: #fff;
+    background: rgba(255,255,255,0.12);
+  }
+  .mobile-bottom-nav a.active-link::before{
+    display: none;
+  }
+}

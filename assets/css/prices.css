@@ -1,0 +1,489 @@
+/*=============== GOOGLE FONTS ===============*/
+@import url('https://fonts.googleapis.com/css2?family=Joti+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* =============== BASE =============== */
+  *{box-sizing:border-box;padding:0;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    margin: 3.5rem 0 0 0;
+    font-family:'Poppins',sans-serif;
+    font-size: .938rem;
+    background:#0B2962;
+    color:#fff;
+  }
+  h1,h2,h3,h4{font-family:'Joti One',serif;color:#fff;font-weight:600}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;height:auto}
+  button{border:none;outline:none;cursor:pointer;font-family:'Poppins',sans-serif}
+
+  /* =============== LAYOUT =============== */
+  .container{
+    max-width:1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .main{overflow:hidden}
+
+  /* =============== SNOW FALL ===============
+     Shared snowfall layer — keep this block identical in every stylesheet
+     (styles.css, pages.css, articles.css, prices.css, blogs.css).
+     Panels on the page carry an opaque #0B2962 base under their white tint,
+     so this layer always stays behind every element. */
+  .snow-fall{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+  }
+  .snowFlake{
+    position:absolute;
+    top:0;
+    color:#fff;
+    line-height:1;
+    user-select:none;
+    will-change:transform, opacity;
+    animation: fall linear forwards;
+  }
+  @keyframes fall{
+    0%   { transform: translate3d(0, -10vh, 0); opacity: 0; }
+    12%  { opacity: var(--flake-opacity, .7); }
+    85%  { opacity: var(--flake-opacity, .7); }
+    100% { transform: translate3d(var(--drift, 0px), 105vh, 0); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .snow-fall{ display:none; }
+  }
+
+  /* =============== HEADER / NAV =============== */
+  .header{
+    width:100%;
+    position:fixed;
+    top:0;left:0;
+    z-index:100;
+  }
+  .nav{
+    width: calc(100% - 2rem);
+    max-width:1100px;
+    margin: 1rem auto 0 auto;
+    padding: 0 2rem;
+    height:3.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Joti One',serif;
+    background: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), #0B2962;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:.5rem;
+    box-shadow:0 4px 30px rgba(0,0,0,0.1);
+  }
+  .nav__logo{
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    font-size:1.1rem;
+  }
+  .nav__logo-img{width:2.5rem;height:2.5rem}
+
+  /* Same menu as the home page: links on the right on desktop; on phones
+     the links hide, the logo centers and the bottom icon bar takes over */
+  .nav__list{
+    display:flex;
+    align-items:center;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  @media (max-width: 767px){
+    .nav{justify-content:center}
+    .nav__list{display:none}
+    .nav__logo{font-size:1.25rem}
+  }
+
+  /* =============== MOBILE BOTTOM NAV =============== */
+  .mobile-bottom-nav{
+    position:fixed;
+    bottom:1rem;
+    left:50%;
+    transform:translateX(-50%);
+    width: calc(100% - 2rem);
+    max-width:500px;
+    background: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), #0B2962;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    border-radius:.5rem;
+    padding: 0.75rem 1rem;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:999;
+  }
+  .mobile-bottom-nav a{color:#fff;font-size:1.5rem}
+
+  @media (min-width:768px){
+    .mobile-bottom-nav{display:none !important;}
+    body{margin:0}
+  }
+
+  /* =============== PRICING SECTION =============== */
+  .pricing-section{
+    padding: 6.5rem 1rem 1rem;
+    text-align:center;
+  }
+  .pricing-section + .pricing-section{
+    padding-top: 3.5rem;
+  }
+  .pricing-title{
+    font-size: clamp(1.9rem, 5vw, 2.4rem);
+    margin-bottom: .6rem;
+  }
+  .pricing-note{
+    max-width: 46ch;
+    margin: 0 auto 2.5rem;
+    font-size: .9rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.7);
+  }
+
+  @media (max-width: 768px){
+    .pricing-section{
+      padding: 2rem 1rem 1rem;
+    }
+    .pricing-section + .pricing-section{
+      padding-top: 2.5rem;
+    }
+  }
+
+  /* =============== TICKET CARDS =============== */
+  .ticket-row{
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap: 1.25rem;
+    align-items:stretch;
+    justify-content:center;
+  }
+
+  /* The opaque #0B2962 base keeps the snowfall from showing through. */
+  .ticket-card{
+    position:relative;
+    flex: 0 1 275px;
+    display:flex;
+    flex-direction:column;
+    border-radius: .5rem;
+    background: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.06)), #0B2962;
+    /* Same width and tint as the tear line, so the notches blend into the edge */
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 12px 34px rgba(0,0,0,0.25);
+    overflow:hidden;
+    text-align:center;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .ticket-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 20px 46px rgba(0,0,0,0.34);
+  }
+
+  /* ---- Stub (top half) ---- */
+  .ticket-head{
+    padding: 1.6rem 1.1rem 1.35rem;
+  }
+
+  .ticket-kicker{
+    display:block;
+    font-size: .6rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: .55rem;
+  }
+
+  .ticket-title{
+    font-family: 'Joti One', serif;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  .ticket-sub{
+    display:block;
+    margin-top: .4rem;
+    font-size: .78rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ---- Perforated tear line with punched notches ---- */
+  .ticket-tear{
+    position: relative;
+    height: 24px;
+    flex-shrink: 0;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.3) 0 7px,
+      rgba(255,255,255,0) 7px 15px
+    );
+    /* Stop the dashes short of the notches so the line never touches them */
+    background-size: calc(100% - 40px) 2px;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+  /* Tinted the same as the dashed line so the notches match it */
+  .ticket-tear::before,
+  .ticket-tear::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width: 24px;
+    height: 24px;
+    transform: translateY(-50%);
+    border-radius:50%;
+    background: rgba(255,255,255,0.3);
+  }
+  .ticket-tear::before{ left: -12px; }
+  .ticket-tear::after{ right: -12px; }
+
+  /* ---- Fares (bottom half) ----
+     Three tracks: the label takes the slack, the two rate columns are a
+     fixed width so the header labels line up over their numbers. */
+  .ticket-fares{
+    flex: 1 1 auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap: .5rem;
+    padding: 1rem .9rem 1.15rem;
+  }
+
+  .fare-head,
+  .fare{
+    display:grid;
+    grid-template-columns: minmax(0, 1fr) 62px 62px;
+    align-items:center;
+    gap: .4rem;
+  }
+
+  .fare-head{
+    padding: 0 .75rem .15rem;
+    font-size: .56rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .fare-head span:nth-child(2),
+  .fare-head span:nth-child(3){
+    text-align:center;
+  }
+
+  .fare-head span:nth-child(3){
+    color: rgba(156, 205, 255, 0.85);
+  }
+
+  /* Centered divider between the walk-in and online columns */
+  .fare-head span:nth-child(3),
+  .fare__value--online{
+    border-left: 1px solid rgba(255,255,255,0.22);
+    margin-left: -.2rem;
+    padding-left: .2rem;
+  }
+  .fare__value--online{
+    padding-block: .2rem;
+  }
+
+  .fare{
+    padding: .65rem .75rem;
+    border-radius: .5rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+
+  .fare__label{
+    font-size: .8rem;
+    font-weight: 300;
+    letter-spacing: .02em;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .fare__value{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: .98rem;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* The online rate is the one we want read first */
+  .fare__value--online{
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .fare__unit{
+    font-family: 'Poppins', sans-serif;
+    font-size: .62rem;
+    font-weight: 400;
+    margin-left: .15rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ---- Barcode strip along the bottom ---- */
+  .ticket-foot{
+    padding: .55rem .9rem .8rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .ticket-barcode{
+    height: 18px;
+    opacity: .35;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.9) 0 1px,
+      rgba(255,255,255,0) 1px 3px,
+      rgba(255,255,255,0.9) 3px 5px,
+      rgba(255,255,255,0) 5px 8px,
+      rgba(255,255,255,0.9) 8px 9px,
+      rgba(255,255,255,0) 9px 13px
+    );
+  }
+
+  .ticket-serial{
+    display:block;
+    margin-top: .4rem;
+    font-size: .55rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* Info box outside cards */
+  .info-box{
+    max-width: 1000px;
+    margin: 3.5rem auto 2rem;
+    padding: 2rem;
+    border-radius: .5rem;
+    background: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.06)), #0B2962;
+    border: 1px solid rgba(255,255,255,0.14);
+    text-align: left;
+    line-height: 1.75;
+    font-weight: 300;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .info-box__highlight{
+    margin: 0 0 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    text-align: center;
+  }
+
+  .info-box p{ margin-bottom: .7rem; }
+  .info-box p:last-child{ margin-bottom: 0; }
+  .info-box strong{ font-weight: 600; }
+
+  /* Mobile: stack the tickets, keep them comfortable to read */
+  @media (max-width: 767px){
+    /* Room for the fixed bottom nav: the info box ends 6rem from the bottom
+       (3rem here + its 2rem margin + 1rem section padding), level with the
+       scroll-up button, the same way the footer does on the home page */
+    .main{ padding-bottom: 3rem; }
+  }
+  @media (max-width: 768px){
+    .ticket-card{
+      flex: 1 1 100%;
+      max-width: 420px;
+    }
+    .info-box{
+      padding: 1.5rem 1.25rem;
+    }
+  }
+
+  /* =============== FOOTER =============== */
+  .footer{
+    position:relative;
+    overflow:hidden;
+    background: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), #0B2962;
+    border: 1px solid rgba(255,255,255,0.2);
+    color:#fff;
+    border-radius:.5rem;
+    margin: 1rem;
+    margin-bottom: 6rem;
+    padding: 2rem 1rem;
+  }
+  @media(min-width:768px){
+    .footer{margin-bottom:3rem;}
+  }
+
+  .footer__container{
+    max-width:1100px;
+    margin: 0 auto;
+    display:grid;
+    gap: 2rem;
+  }
+  @media(min-width:900px){
+    .footer__container{
+      grid-template-columns: 1.2fr 1.2fr 1fr 1fr;
+      align-items:start;
+    }
+  }
+
+  .footer__logo{
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    margin-bottom: .8rem;
+    font-family:'Joti One',serif;
+    font-size: 1.2rem;
+  }
+  .footer__logo-img{width:2.5rem;height:2.5rem}
+  .footer__description{font-weight:200;font-size:.92rem;opacity:.95;margin-bottom:1.2rem}
+  .footer__social{display:flex;gap:.6rem}
+  .footer__social-link{
+    display:inline-flex;
+    width: 34px;height:34px;
+    align-items:center;justify-content:center;
+    border-radius:.5rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .footer__title{font-size:1rem;margin-bottom:.8rem}
+  .footer__links{display:grid;gap:.4rem}
+  .footer__link{font-size:.9rem;font-weight:200}
+
+  .footer__copy{
+    display:block;
+    text-align:center;
+    font-size:.78rem;
+    margin-top: 2.2rem;
+    opacity:.9;
+  }
+
+  /* Scroll up */
+  .scrollup{
+    position:fixed;
+    right:1rem;
+    bottom: 6rem;
+    display:inline-flex;
+    padding:.6rem;
+    border-radius:.5rem;
+    z-index:100;
+    opacity:.85;
+    transition:.25s;
+    background: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), #0B2962;
+    border:1px solid rgba(255,255,255,0.2);
+  }
+  .scrollup__icon{font-size:1.25rem;color:#fff}
+  .scrollup:hover{opacity:1; transform: translateY(-2px);}
+  /* Desktop has no bottom nav: sit level with the info box's bottom edge
+     (2rem margin + 1rem section padding) */
+  @media(min-width:768px){ .scrollup{bottom:3rem;} }

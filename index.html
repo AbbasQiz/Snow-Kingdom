@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <!-- YouTube embeds need a referrer, otherwise they show "Error 153" -->
+        <meta name="referrer" content="strict-origin-when-cross-origin">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+        <!--=============== BOXICONS ===============-->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+        <!--=============== FONTS AWESOME ===============--> 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!--=============== FONTS ===============-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Joti+One&family=Poppins:wght@200;300;400;500;600;700&display=swap">
+        <!--=============== SWIPER CSS ===============--> 
+        <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+        <!--=============== SCROLL REVEAL ===============-->
+        <script src="assets/js/scrollreveal.min.js" defer></script>
+        <!--=============== SWIPER JS ===============-->
+        <script src="assets/js/swiper-bundle.min.js" defer></script>  
+        <!--=============== RECAPTCHA ===============-->
+        <script src="https://www.google.com/recaptcha/api.js?render=6LeC6JwrAAAAADng3E9lYsFl3qZLQkoc783jg1a2" async defer></script>  
+        <!--=============== HASHTAG REMOVER ===============-->
+        <script>
+          function removeHash() {
+            if (window.location.hash) {
+              history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+          }
+        
+          window.addEventListener("load", removeHash);
+          window.addEventListener("hashchange", removeHash);
+        </script>
+        <!--=============== FAQS JS ===============-->
+        <script src="assets/js/faqs.js" defer></script>
+        <!--=============== CONTACT JS ===============-->
+        <script src="assets/js/contact.js" defer></script>
+        <!--=============== MAIN JS ===============-->
+        <script src="assets/js/main.js" defer></script>
+        <!--=============== ACTIVITY ===============--> 
+        <script src="assets/js/activities.js" defer></script>
+        <!--=============== GALLERY ===============--> 
+        <script src="assets/js/gallery.js" defer></script>
+        <!--=============== REVIEWS ===============--> 
+        <script src="assets/js/reviews.js" defer></script>
+        <!--=============== SNOW FALL ===============-->
+        <script src="assets/js/snowfall.js" defer></script>
+        <!--=============== FAVICON ===============-->
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/img/snowflake.ico">
+        <link rel="icon" type="image/x-icon" href="assets/img/snowman.png">
+        <link rel="icon" type="image/png" sizes="192x192" href="assets/img/kingdom.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/img/kingdom.png">
+
+        <!--=============== CSS ===============-->
+        <link rel="stylesheet" href="assets/css/styles.css">
+        <!--=============== LEGAL MODALS ===============-->
+        <link rel="stylesheet" href="assets/css/legal.css">
+        <script src="assets/js/legal.js" defer></script>
+        <!--=============== NAVBAR ===============-->
+        <link rel="stylesheet" href="assets/css/nav.css">
+        <title>Snow Kingdom Phuket</title>
+
+    </head>
+    <body>
+            
+            <!--=============== SNOW FALL ===============-->
+            <div class="snow-fall"></div>
+            <!--==================== HEADER ====================-->
+            <header class="header" id="header">
+            <nav class="nav container">
+                <a class="nav__logo">
+                <img alt="" class="nav__logo-img" src="assets/img/kingdom.png"/>
+                Snow Kingdom
+                </a>
+                <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                <li class="nav__item">
+                <a class="nav__link active-link" href="#hero">
+                    Home
+                </a>
+                </li>
+                <li class="nav__item">
+                <a class="nav__link" href="prices.html">
+                    Prices
+                </a>
+                </li>
+                <li class="nav__item">
+                <a class="nav__link" href="#activites">
+                    Activities
+                </a>
+                </li>
+                <li class="nav__item">
+                <a class="nav__link" href="#gallery">
+                    Gallery
+                </a>
+                </li>
+                </ul>
+                <div class="nav__close" id="nav-close">
+                <i class="bx bx-x">
+                </i>
+                </div>
+                <img alt="" class="nav__img" src="assets/img/kingdom.png"/>
+                </div>
+                <div class="nav__toggle" id="nav-toggle">
+                <i class="bx bx-grid-alt">
+                </i>
+                </div>
+            </nav>
+            </header>
+            <main class="main">
+        <!--============== Bottom Navbar for Mobile =====-->
+            <div class="mobile-bottom-nav">
+                <a href="#hero" aria-label="Home">
+                    <i class="fa-solid fa-house"></i><span>Home</span>
+                </a>
+                <a href="prices.html" aria-label="Prices">
+                    <i class="fa-solid fa-ticket"></i><span>Prices</span>
+                </a>
+                <a href="#activites" aria-label="Activities">
+                    <i class="fa-solid fa-snowman"></i><span>Activities</span>
+                </a>
+                <a href="#gallery" aria-label="Gallery">
+                    <i class="fa-solid fa-images"></i><span>Gallery</span>
+                </a>
+            </div>
+
+            <section class="hero-slider-wrapper" id="hero">
+                <div class="hero-slider-container">
+                    <div class="swiper hero-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="assets/img/Slider-1.webp" alt="Snow Kingdom Outdoor" class="slider-img" width="1600" height="900" fetchpriority="high" decoding="async">
+                            <div class="slider-vertical-shade"></div>
+                            <div class="slider-shine"></div>
+                            <div class="slider-text-area">
+                                <h2>Snow Adventure</h2>
+                                <p>Build snowmen, toss snowballs, or just play around, endless winter fun awaits inside!</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/img/Slider-2.webp" alt="Snow Kingdom Indoor" class="slider-img" width="1600" height="900" loading="lazy" decoding="async">
+                            <div class="slider-vertical-shade"></div>
+                            <div class="slider-shine"></div>
+                            <div class="slider-text-area">
+                                <h2>Fun Area</h2>
+                                <p>Slide, spin, and laugh your way down our icy slopes on colorful donut tubes. Fun for all ages!</p>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="assets/img/Slider-3.webp" alt="Snow Kingdom Rink" class="slider-img" width="1600" height="900" loading="lazy" decoding="async">
+                            <div class="slider-vertical-shade"></div>
+                            <div class="slider-shine"></div>
+                            <div class="slider-text-area">
+                                <h2>Snow Photo Zone</h2>
+                                <p>Snap unforgettable memories in our magical snow filled selfie spot. Strike a pose in the snow!</p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            <div class="custom-slider-pagination swiper-pagination"></div>
+            </section>
+
+
+        <!--==================== ABOUT ====================-->
+        <section class="about" id="about">
+            <div class="about__grid">
+
+                <!-- Media: rounded photo with a floating temperature card -->
+                <div class="about__media">
+                    <figure class="about__frame">
+                        <img src="assets/img/Slider-2.webp"
+                             alt="Guests sliding down the indoor snow slope at Snow Kingdom Phuket"
+                             loading="lazy" />
+                    </figure>
+
+                    <div class="about__badge">
+                        <b>&minus;2&deg;C</b>
+                        <span>Inside, all day</span>
+                    </div>
+
+                    <img class="about__snowman" src="assets/img/snowman.png" alt="" aria-hidden="true" />
+                </div>
+
+                <div class="about__body">
+                    <h2 class="about__title">Real snow.<span class="about__title-accent">Tropical island.</span></h2>
+
+                    <p class="about__lead">
+                        A real snowfield, kept below freezing, minutes from the beach.
+                    </p>
+                    <p class="about__text">
+                        Snow Kingdom is Phuket’s own indoor winter wonderland, with falling snow, icy slopes and a cool
+                        escape from the heat. Slides, snow play areas and a themed photo zone bring families,
+                        tourists and locals together in the middle of the tropics, with advanced snow-making keeping
+                        the whole kingdom frosted every single day of the year.
+                    </p>
+
+                    <ul class="about__points">
+                        <li><i class="fa-solid fa-check"></i> Fresh snow made every morning</li>
+                        <li><i class="fa-solid fa-check"></i> Jackets, boots &amp; tubes included free</li>
+                        <li><i class="fa-solid fa-check"></i> Built for kids, thrilling for adults</li>
+                    </ul>
+
+                    <div class="about__stats">
+                        <div class="about__stat">
+                            <b>365<span class="about__stat-unit">days</span></b>
+                            <span class="about__stat-label">Winter, all year round</span>
+                        </div>
+                        <div class="about__stat">
+                            <b>4<span class="about__stat-unit">zones</span></b>
+                            <span class="about__stat-label">Slide, Skate, Battle, Pose</span>
+                        </div>
+                        <div class="about__stat">
+                            <b>50<span class="about__stat-unit">% off</span></b>
+                            <span class="about__stat-label">Residents &amp; expats</span>
+                        </div>
+                    </div>
+
+                    <div class="about__actions">
+                        <a class="about__cta" href="#activites">See the activities <i class="fa-solid fa-arrow-right"></i></a>
+                        <a class="about__cta about__cta--ghost" href="prices.html">Ticket prices</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+       <!--======== YouTube Player =============-->
+        <div class="yt-center">
+            <div class="glass-yt-player">
+                <iframe class="yt-video-embed"
+                    src="https://www.youtube.com/embed/7HW0myl6h8c?si=PibfxpYwcCnvShPH&amp;rel=0&amp;modestbranding=1&amp;playsinline=1"
+                    title="YouTube video player"
+                    frameborder="0"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+
+
+        <!--==================== GALLERY ====================-->
+        <section class="gallery-section" id="gallery">
+        <h2>Our Gallery</h2>
+
+        <!-- Bento layout: the first tile is the 2x2 feature, the fourth spans
+             the two right-hand columns, the last four form the bottom strip. -->
+        <div class="gallery-grid">
+            <div class="gallery-item gallery-item--feature"><img src="assets/img/Gallery-1.webp" alt="Snow Kingdom gallery photo" width="1104" height="728" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="assets/img/Gallery-2.webp" alt="Snow Kingdom gallery photo" width="1104" height="728" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="assets/img/Gallery-3.webp" alt="Snow Kingdom gallery photo" width="1104" height="728" loading="lazy" decoding="async"></div>
+            <div class="gallery-item gallery-item--wide"><img src="assets/img/Gallery-4.webp" alt="Snow Kingdom gallery photo" width="1104" height="728" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="assets/img/Gallery-5.webp" alt="Snow Kingdom gallery photo" width="1104" height="728" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="assets/img/Gallery-6.webp" alt="Snow Kingdom gallery photo" width="1104" height="728" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="assets/img/Gallery-7.webp" alt="Snow Kingdom gallery photo" width="1104" height="728" loading="lazy" decoding="async"></div>
+            <div class="gallery-item"><img src="assets/img/Gallery-8.webp" alt="Snow Kingdom gallery photo" width="1104" height="728" loading="lazy" decoding="async"></div>
+        </div>
+
+        <div class="overlay" id="overlay">
+            <button class="nav-btn" id="prevBtn">❮</button>
+            <img src="" alt="Preview" id="previewImage">
+            <button class="nav-btn" id="nextBtn">❯</button>
+        </div>
+
+        <div class="close-btn" id="closeBtn">×</div>
+        </section>
+
+        
+        <!--==================== ACTIVITES ====================-->
+
+        <section class="pricing-section" id="activites">
+            <h2 class="pricing-title">Our Activities</h2>
+            <p class="pricing-subtitle">
+                We're proud to welcome our local community! Residents and expat guests get 50% off with proof of residency or work permit.
+            </p>
+
+            <div class="swiper pricing-swiper">
+                <div class="swiper-wrapper">
+
+                    <!-- 3 cards (repeated so the loop has enough slides) -->
+
+                    <div class="swiper-slide">
+                        <div class="pricing-card">
+                            <div class="icon-stack">
+                            <img src="assets/img/tube.png" alt="Ice tube" />
+                            </div>
+                            <div class="title">Ice Tube Sliding</div>
+                            <p class="description">Race down our icy slopes on colorful donut tubes.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Donut tubes included free</li>
+                                <li><i class="fa-solid fa-check"></i> Jackets &amp; boots included</li>
+                                <li><i class="fa-solid fa-check"></i> Fun for all ages</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="pricing-card">
+                            <div class="icon-stack">
+                            <img src="assets/img/24.png" alt="Ice skates" />
+                            </div>
+                            <div class="title">Ice Skating</div>
+                            <p class="description">Glide across our indoor rink at your own pace.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Skates free, or bring your own</li>
+                                <li><i class="fa-solid fa-check"></i> Lessons available</li>
+                                <li><i class="fa-solid fa-check"></i> Beginners welcome</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="pricing-card">
+                            <div class="icon-stack">
+                            <img src="assets/img/snowballs.png" alt="Snowballs" />
+                            </div>
+                            <div class="title">Snow Balls Battle</div>
+                            <p class="description">Team up and toss snowballs in real falling snow.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Real snow play area</li>
+                                <li><i class="fa-solid fa-check"></i> Jackets &amp; boots included</li>
+                                <li><i class="fa-solid fa-check"></i> Great for groups &amp; families</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="pricing-card">
+                            <div class="icon-stack">
+                            <img src="assets/img/tube.png" alt="Ice tube" />
+                            </div>
+                            <div class="title">Ice Tube Sliding</div>
+                            <p class="description">Race down our icy slopes on colorful donut tubes.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Donut tubes included free</li>
+                                <li><i class="fa-solid fa-check"></i> Jackets &amp; boots included</li>
+                                <li><i class="fa-solid fa-check"></i> Fun for all ages</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="pricing-card">
+                            <div class="icon-stack">
+                            <img src="assets/img/24.png" alt="Ice skates" />
+                            </div>
+                            <div class="title">Ice Skating</div>
+                            <p class="description">Glide across our indoor rink at your own pace.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Skates free, or bring your own</li>
+                                <li><i class="fa-solid fa-check"></i> Lessons available</li>
+                                <li><i class="fa-solid fa-check"></i> Beginners welcome</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="pricing-card">
+                            <div class="icon-stack">
+                            <img src="assets/img/snowballs.png" alt="Snowballs" />
+                            </div>
+                            <div class="title">Snow Balls Battle</div>
+                            <p class="description">Team up and toss snowballs in real falling snow.</p>
+                            <ul class="features">
+                                <li><i class="fa-solid fa-check"></i> Real snow play area</li>
+                                <li><i class="fa-solid fa-check"></i> Jackets &amp; boots included</li>
+                                <li><i class="fa-solid fa-check"></i> Great for groups &amp; families</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="pricing-buttons">
+                <a href="prices.html" class="price-btn-alt">View Prices</a>
+            </div>
+
+
+        </section>
+
+        <!-- FAQS -->
+
+        <section class="faq" id="faq">
+            <div class="faq-inner">
+                <h3 class="faq-title">Frequently Asked Questions</h3>
+                <p class="faq-sub">Find answers to the most common questions about Snow Kingdom.</p>
+
+                <div class="faq-list">
+                <details>
+                    <summary>
+                    <span class="q-title">What activities are included in Snow Kingdom?</span>
+                    <span class="q-chevron">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    </summary>
+                    <div class="q-content">
+                        Snow Kingdom offers a wide range of exciting snow activities, including ice skating, tube sliding, snowball battles, a themed photo zone, and many other fun snow games for all ages.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>
+                    <span class="q-title">Do you offer skating lessons?</span>
+                    <span class="q-chevron">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    </summary>
+                    <div class="q-content">
+                    Yes! We offer professional skating lessons suitable for beginners as well as those looking to improve their skills.
+                    </div>
+                </details>
+
+                <details>
+                    <summary>
+                    <span class="q-title">Are there discounts for kids or locals?</span>
+                    <span class="q-chevron">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    </summary>
+                    <div class="q-content">
+                    Absolutely! We offer up to 50% discount for kids, residents, expats, and students with valid residency proof, work permit, or student ID.
+                    </div>
+                </details>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <!-- Contact Section -->
+            <section class="contact-section" id="contact">
+            <div class="contact-container">
+                <h2>Contact Us</h2>
+                <form id="contactForm" novalidate>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" />
+                    <div class="error-msg" id="nameError">Name must be at least 3 characters</div>
+    
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" />
+                    <div class="error-msg" id="emailError">Example: abc@example.com</div>
+    
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Your message"></textarea>
+                    <div class="error-msg" id="messageError">Message must be at least 10 characters</div>
+    
+                    <button type="submit">Send Message</button>
+                    <div class="success-msg" id="successMsg">Your message has been sent successfully!</div>
+                    
+                    <!-- reCAPTCHA Notice -->
+                    <div class="recaptcha-notice">
+                        This site is protected by reCAPTCHA and the Google
+                        <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy</a> and
+                        <a href="https://policies.google.com/terms" target="_blank">Terms of Service</a> apply.
+                    </div>
+                </form>
+            </div>
+            </section>
+
+
+
+
+        <!--==================== REVIEWS ====================-->
+        <section class="review-section" id="reviews">
+            <div class="review-header">
+                <h2>What They Say</h2>
+                <p>Feedback from our lovely customers.</p>
+            </div>
+
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <article class="testi-card">
+                        <span class="testi-card__mark" aria-hidden="true">&ldquo;</span>
+                        <p class="testi-card__quote">Absolutely loved the snow slides. The vibe was unreal and worth every penny!</p>
+                        <div class="testi-card__foot">
+                            <img class="testi-card__avatar" src="https://i.pravatar.cc/150?img=1" alt="" loading="lazy" />
+                            <div class="testi-card__who">
+                                <div class="testi-card__name">Ihor</div>
+                                <div class="testi-card__stars" aria-label="Rated 5 out of 5">★★★★★</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <article class="testi-card">
+                        <span class="testi-card__mark" aria-hidden="true">&ldquo;</span>
+                        <p class="testi-card__quote">Snow Kingdom is next level. The rentals, the games, the fun. Perfection!</p>
+                        <div class="testi-card__foot">
+                            <img class="testi-card__avatar" src="https://i.pravatar.cc/150?img=2" alt="" loading="lazy" />
+                            <div class="testi-card__who">
+                                <div class="testi-card__name">Anna</div>
+                                <div class="testi-card__stars" aria-label="Rated 5 out of 5">★★★★★</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <article class="testi-card">
+                        <span class="testi-card__mark" aria-hidden="true">&ldquo;</span>
+                        <p class="testi-card__quote">Our kids didn’t want to leave! The skating area was magical. Loved it.</p>
+                        <div class="testi-card__foot">
+                            <img class="testi-card__avatar" src="https://i.pravatar.cc/150?img=3" alt="" loading="lazy" />
+                            <div class="testi-card__who">
+                                <div class="testi-card__name">Lee</div>
+                                <div class="testi-card__stars" aria-label="Rated 5 out of 5">★★★★★</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="swiper-slide">
+                    <article class="testi-card">
+                        <span class="testi-card__mark" aria-hidden="true">&ldquo;</span>
+                        <p class="testi-card__quote">The entire experience from entrance to exit was amazing. Highly recommend!</p>
+                        <div class="testi-card__foot">
+                            <img class="testi-card__avatar" src="https://i.pravatar.cc/150?img=4" alt="" loading="lazy" />
+                            <div class="testi-card__who">
+                                <div class="testi-card__name">Evgeniy</div>
+                                <div class="testi-card__stars" aria-label="Rated 5 out of 5">★★★★★</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="swiper-slide">
+                    <article class="testi-card">
+                        <span class="testi-card__mark" aria-hidden="true">&ldquo;</span>
+                        <p class="testi-card__quote">Went twice in one week. Snow Kingdom is addicting! ❄️💙</p>
+                        <div class="testi-card__foot">
+                            <img class="testi-card__avatar" src="https://i.pravatar.cc/150?img=5" alt="" loading="lazy" />
+                            <div class="testi-card__who">
+                                <div class="testi-card__name">Oksana</div>
+                                <div class="testi-card__stars" aria-label="Rated 5 out of 5">★★★★★</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Slide 6 -->
+                <div class="swiper-slide">
+                    <article class="testi-card">
+                        <span class="testi-card__mark" aria-hidden="true">&ldquo;</span>
+                        <p class="testi-card__quote">Snow fights, snow cones, snow fun! Clean and well organized.</p>
+                        <div class="testi-card__foot">
+                            <img class="testi-card__avatar" src="https://i.pravatar.cc/150?img=29" alt="" loading="lazy" />
+                            <div class="testi-card__who">
+                                <div class="testi-card__name">Alisa</div>
+                                <div class="testi-card__stars" aria-label="Rated 5 out of 5">★★★★★</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                </div>
+            </div>
+
+            <div class="testi__dots"></div>
+        </section>
+
+
+        <!--==================== FOOTER ====================-->
+<footer class="footer section" id="footer">
+  <div class="footer__container container grid">
+
+    <!-- Logo + Socials -->
+    <div class="footer__content">
+      <a class="footer__logo" href="index.html">
+        <img alt="" class="footer__logo-img" src="assets/img/kingdom.png"/>
+        Snow Kingdom
+      </a>
+      <p class="footer__description">
+        Thunder of snow.
+      </p>
+      <div class="footer__social">
+        <a class="footer__social-link" href="https://www.facebook.com/share/1GesTk4VvA/?mibextid=wwXIfr" target="_blank">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a class="footer__social-link" href="https://www.instagram.com/snowkingdomphuket" target="_blank">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a class="footer__social-link" href="https://www.tiktok.com/@snowkingdomphuket" target="_blank">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Google Map (adjusted height) -->
+    <div class="footer__content">
+      <div style="overflow:hidden; border-radius:12px; max-width:100%;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.691920737061!2d98.38285487463119!3d7.960265392064386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x305031923e80f49b%3A0x48a0e4406b76a6ce!2sIce%20Arena%20Phuket!5e0!3m2!1sen!2sth!4v1752632364929!5m2!1sen!2sth"
+          width="100%"
+          height="120"
+          style="border:0; border-radius: 0.75rem;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Opening Hours -->
+    <div class="footer__content">
+      <h3 class="footer__title">
+        Opening Hours
+      </h3>
+      <p class="footer__description">
+        Monday - Friday: 10:00 - 19:00
+        <br />
+        Saturday - Sunday: 10:00 - 20:00
+      </p>
+    </div>
+
+    <!-- Company -->
+    <div class="footer__content">
+      <h3 class="footer__title">
+        Company
+      </h3>
+      <ul class="footer__links">
+        <li><a class="footer__link" href="blogs.html">Blogs</a></li>
+        <li><a class="footer__link" href="#privacy" data-open-modal="privacy">Privacy Policy</a></li>
+        <li><a class="footer__link" href="#terms" data-open-modal="terms">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+        <!--=============== Made by Agha Abbas Qizilbash ===============-->
+        <span class="footer__copy">
+            <a class="footer__link copy">© 2025 Snow Kingdom - Made by <a class="footer__link bold" href="https://www.instagram.com/abbasqiz" target="_blank">Agha Abbas Qizilbash</a></a>
+        </span>
+
+        <img alt="" class="footer__img-one" src="assets/img/snowball.png"/>
+        <img alt="" class="footer__img-two" src="assets/img/tree.png"/>
+        </footer>
+
+
+
+        </main>
+
+        <!--=============== SCROLL UP ===============-->
+        <a class="scrollup" id="scroll-up" href="#" aria-label="Scroll to top">
+            <i class="bx bx-up-arrow-alt scrollup__icon"></i>
+        </a>
+        <!--=============== THE END ===============-->
+
+
+    </body>
+</html>

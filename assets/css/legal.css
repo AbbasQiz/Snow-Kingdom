@@ -1,0 +1,355 @@
+/*=============== LEGAL MODALS (Privacy Policy & Terms) ===============
+  Shared by every page that loads assets/js/legal.js.
+  Markup is injected by legal.js, so this file is the only styling source.
+
+  Layout: one large panel that fills the viewport (minus a gutter), with the
+  heading living inside the scroll area, a floating close button, soft fade
+  masks at the top/bottom edges, and a custom draggable scrollbar. */
+
+html.legal-modal-open,
+html.legal-modal-open body {
+  overflow: hidden;
+}
+
+.legal-modal {
+  /* Flat equivalent of the site's "white 8% over #0B2962" panel tint.
+     Kept as one value so the edge fades can match the surface exactly. */
+  --legal-panel: #1F3A6F;
+
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  opacity: 0;
+  pointer-events: none;
+  overscroll-behavior: contain;
+  transition: opacity .34s cubic-bezier(.22, 1, .36, 1);
+}
+
+.legal-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.legal-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 24, 60, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.legal-modal__box {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(1080px, calc(100vw - 3rem));
+  height: calc(100dvh - 3rem);
+  max-height: calc(100dvh - 3rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--legal-panel);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.45),
+    0 12px 32px rgba(0, 0, 0, 0.24);
+  transform: scale(.93) translateY(20px);
+  transition: transform .44s cubic-bezier(.22, 1, .36, 1);
+}
+
+.legal-modal.is-open .legal-modal__box {
+  transform: scale(1) translateY(0);
+}
+
+/* Fade the content out at the top and bottom edges of the scroll area.
+   Clipped by the box's overflow:hidden + border-radius. */
+.legal-modal__box::before,
+.legal-modal__box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5rem;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.legal-modal__box::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--legal-panel) 0%, rgba(31, 58, 111, 0) 100%);
+}
+
+.legal-modal__box::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--legal-panel) 0%, rgba(31, 58, 111, 0) 100%);
+}
+
+/*=============== CLOSE BUTTON ===============*/
+.legal-modal__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: .5rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease,
+              transform .2s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.legal-modal__close:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #0B2962;
+  transform: scale(1.08);
+}
+
+.legal-modal__close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/*=============== SCROLL AREA ===============*/
+.legal-modal__scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Native bar hidden — replaced by the custom one below. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.legal-modal__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar — draggable */
+.legal-modal__custom-scrollbar {
+  position: absolute;
+  top: 4.5rem;
+  right: .5rem;
+  bottom: 4.5rem;
+  width: 6px;
+  z-index: 9;
+  opacity: 0;
+  cursor: pointer;
+  /* A closed modal is pointer-events:none; the scrollbar must not override
+     that, or its invisible hit-area keeps blocking the page underneath. */
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.legal-modal.is-open .legal-modal__custom-scrollbar {
+  pointer-events: auto;
+}
+
+/* Wider invisible hit area so the 6px bar is easy to grab. */
+.legal-modal__custom-scrollbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8px;
+}
+
+.legal-modal__custom-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: grab;
+  will-change: transform;
+  transition: background .2s ease;
+}
+
+.legal-modal__custom-scrollbar.is-dragging .legal-modal__custom-scrollbar-thumb,
+.legal-modal__custom-scrollbar-thumb:active {
+  cursor: grabbing;
+  background: #fff;
+}
+
+/*=============== CONTENT ===============*/
+/* Centred reading column. Capped in `ch` so the section rules always end
+   where the text does, instead of stretching across the full panel. */
+.legal-modal__content {
+  max-width: 90ch;
+  margin-inline: auto;
+  padding: clamp(2.75rem, 3.5vw, 3.75rem) clamp(1.5rem, 3vw, 3rem) clamp(3rem, 3.5vw, 4rem);
+}
+
+.legal-modal__tag {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: .9rem;
+}
+
+.legal-modal__title {
+  font-family: 'Joti One', serif;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  color: #fff;
+  margin: 0 0 .9rem;
+}
+
+.legal-modal__meta {
+  font-size: .82rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 2rem;
+}
+
+.legal-modal__intro {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 2.25rem;
+}
+
+.legal-modal__section {
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.legal-modal__section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.legal-modal__section h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: #fff;
+  margin: 0 0 .8rem;
+}
+
+.legal-modal__section p {
+  font-size: .95rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 .8rem;
+}
+
+.legal-modal__section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-modal__section ul {
+  list-style: none;
+  margin: .6rem 0 .8rem;
+  padding: 0;
+}
+
+.legal-modal__section li {
+  position: relative;
+  font-size: .95rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  padding-left: 1.5rem;
+  margin-bottom: .5rem;
+}
+
+.legal-modal__section li::before {
+  content: "❄";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: .82rem;
+}
+
+.legal-modal__section li:last-child {
+  margin-bottom: 0;
+}
+
+.legal-modal__section strong,
+.legal-modal .bold {
+  font-weight: 600;
+  color: #fff;
+}
+
+.legal-modal__section a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-modal__section a:hover {
+  opacity: .7;
+}
+
+.legal-modal__note {
+  margin-top: 2rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: .5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: .9rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/*=============== RESPONSIVE ===============*/
+@media screen and (max-width: 640px) {
+  .legal-modal { padding: .875rem; }
+
+  .legal-modal__box {
+    width: calc(100vw - 1.75rem);
+    height: calc(100dvh - 1.75rem);
+    max-height: calc(100dvh - 1.75rem);
+    border-radius: .5rem;
+  }
+
+  .legal-modal__box::before,
+  .legal-modal__box::after { height: 3rem; }
+
+  .legal-modal__close {
+    top: .875rem;
+    right: .875rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .legal-modal__custom-scrollbar {
+    top: 3.5rem;
+    bottom: 3.5rem;
+    right: .25rem;
+  }
+
+  .legal-modal__content { padding: 2.75rem 1.35rem 2.75rem; }
+  .legal-modal__title { font-size: clamp(2rem, 10vw, 2.75rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-modal,
+  .legal-modal__box,
+  .legal-modal__close { transition: none; }
+}

@@ -1,0 +1,461 @@
+/*=============== GOOGLE FONTS ===============*/
+@import url('https://fonts.googleapis.com/css2?family=Joti+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/*=============== BASE RESET ===============*/
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  font-size:.95rem;
+  background:#0B2962;
+  color:#fff;
+  position:relative;
+  z-index:auto; /* ❗ IMPORTANT: do NOT set z-index here */
+
+  /* ✅ IMPORTANT FIX */
+  isolation:isolate; /* creates a stable stacking context */
+}
+
+h1,h2,h3,h4{
+  font-family:'Joti One',serif;
+  color:#fff;
+  font-weight:600;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+img{
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+
+button{
+  border:none;
+  outline:none;
+  font-family:'Poppins',sans-serif;
+  cursor:pointer;
+}
+
+/*=============== LAYOUT ===============*/
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 1.5rem;
+}
+
+.main{
+  overflow:hidden;
+  position:relative;
+  z-index:2;
+}
+
+
+/*=============== HEADER / NAV ===============
+  The header scrolls away with the page — it is not pinned to the top.
+  (It used to be sticky and share a z-index with the cards, so the cards
+  scrolled over the top of it.) The snowfall stays behind everything on
+  its own, so no z-index forcing is needed here. */
+.header{
+  position:relative;
+  z-index:10;
+  padding:1rem 0;
+  background:transparent;
+}
+
+.nav{
+  width:calc(100% - 2rem);
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 1.25rem;
+  height:3.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), #0B2962;
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:.5rem;
+  box-shadow:0 4px 30px rgba(0,0,0,0.1);
+}
+
+.nav__logo{
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  font-family:'Joti One',serif;
+  font-size:1.15rem;
+  white-space:nowrap;
+}
+
+.nav__logo img{
+  width:34px;
+  height:34px;
+}
+
+.nav__back{
+  width:42px;
+  height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.25rem;
+  color:#fff;
+  background:transparent;
+  opacity:.9;
+  transition:transform .15s ease, opacity .2s ease;
+}
+
+.nav__back:hover{
+  opacity:1;
+  transform:translateY(-1px);
+}
+
+.nav__back:active{
+  transform:scale(.96);
+}
+
+/*=============== PAGE TITLE ===============*/
+.page{
+  padding:2.3rem 0 4rem;
+}
+
+.page__title{
+  text-align:center;
+  font-size:2.2rem;
+  margin:1rem 0 4rem;
+}
+
+/*=============== BLOG GRID ===============*/
+.blog-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(20px, 2.5vw, 28px);
+  align-items:stretch;
+}
+
+@media (max-width:980px){
+  .blog-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+@media (max-width:620px){
+  .blog-grid{grid-template-columns:1fr;}
+}
+
+/*=============== CLICKABLE CARD ===============*/
+.card-link{
+  display:block;
+  border-radius:.5rem;
+  outline:none;
+}
+
+.card-link:focus-visible{
+  box-shadow:0 0 0 3px rgba(255,255,255,.35);
+}
+
+/*=============== BLOG CARD ===============*/
+/* The image is inset inside the card with its own rounded corners, and the
+   foot carries the date against a circular arrow that flies out on hover.
+   The white tint sits on an opaque #0B2962 base (same colour as the page),
+   so the snowfall can never show through the card or composite on top of it. */
+.blog-card{
+  border-radius:.5rem;
+  background: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.06)), #0B2962;
+  border:1px solid rgba(255,255,255,0.14);
+  box-shadow:0 4px 20px rgba(0,0,0,0.25);
+  overflow:hidden;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  transition:transform .32s cubic-bezier(.22,.61,.36,1),
+             box-shadow .32s cubic-bezier(.22,.61,.36,1),
+             border-color .32s ease;
+  position:relative;
+  z-index:2;
+}
+
+.card-link:hover .blog-card{
+  transform:translateY(-5px);
+  border-color:rgba(255,255,255,0.24);
+  box-shadow:0 16px 44px rgba(0,0,0,0.38);
+}
+
+/*=============== CARD CONTENT ===============*/
+.blog-thumb{
+  position:relative;
+  margin:10px 10px 0;
+  border-radius:.5rem;
+  overflow:hidden;
+  aspect-ratio:4 / 3;
+  background:rgba(255,255,255,0.05);
+}
+
+.blog-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1);
+}
+
+.card-link:hover .blog-thumb img{
+  transform:scale(1.05);
+}
+
+/* Category chip floats over the image */
+.blog-tag{
+  position:absolute;
+  top:10px;
+  left:10px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:.32rem .65rem;
+  border-radius:2rem;
+  font-size:.68rem;
+  font-weight:400;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#fff;
+  background:rgba(11,41,98,0.72);
+  border:1px solid rgba(255,255,255,0.28);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+
+.blog-body{
+  padding:14px 16px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+}
+
+.blog-title{
+  font-family:'Joti One',serif;
+  font-size:1.05rem;
+  line-height:1.3;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.blog-desc{
+  font-size:.84rem;
+  font-weight:300;
+  color:rgba(255,255,255,0.55);
+  line-height:1.55;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.blog-foot{
+  margin-top:auto;
+  padding-top:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-top:1px solid rgba(255,255,255,0.10);
+}
+
+.blog-date{
+  font-size:.74rem;
+  letter-spacing:.06em;
+  color:rgba(255,255,255,0.5);
+  white-space:nowrap;
+}
+
+/* Two arrows: the first flies out top-right, the second comes in from
+   bottom-left, so the icon reads as a continuous motion on hover. */
+.blog-arrow{
+  position:relative;
+  flex-shrink:0;
+  width:34px;
+  height:34px;
+  border-radius:.5rem;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#0B2962;
+  background:rgba(255,255,255,0.92);
+  transition:background .25s ease, color .25s ease;
+}
+
+.blog-arrow svg{
+  position:absolute;
+  top:50%;
+  left:50%;
+  display:block;
+  transition:transform 380ms cubic-bezier(.34,1.56,.64,1), opacity 260ms ease;
+}
+
+.blog-arrow svg:first-child{
+  transform:translate(-50%,-50%);
+  opacity:1;
+}
+
+.blog-arrow svg:last-child{
+  transform:translate(calc(-50% - 12px), calc(-50% + 12px));
+  opacity:0;
+}
+
+.card-link:hover .blog-arrow{
+  background:#9ccdff;
+  color:#0B2962;
+}
+
+.card-link:hover .blog-arrow svg:first-child{
+  transform:translate(calc(-50% + 12px), calc(-50% - 12px));
+  opacity:0;
+}
+
+.card-link:hover .blog-arrow svg:last-child{
+  transform:translate(-50%,-50%);
+  opacity:1;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .blog-card,
+  .blog-thumb img,
+  .blog-arrow svg{transition:none}
+}
+
+/*=============== VIEW MORE BUTTON ===============*/
+.more-wrap{
+  display:flex;
+  justify-content:center;
+  margin-top:26px;
+}
+
+.btn-more{
+  padding:.7rem 1.2rem;
+  border-radius:.5rem;
+  background: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), #0B2962;
+  border:1px solid rgba(255,255,255,0.2);
+  color:#fff;
+  font-size:.9rem;
+  transition:transform .15s ease, background .2s ease;
+  position:relative;
+  z-index:2;
+}
+
+.btn-more:hover{
+  background: linear-gradient(rgba(255,255,255,0.13), rgba(255,255,255,0.13)), #0B2962;
+  transform:translateY(-1px);
+}
+
+.btn-more:active{
+  transform:scale(.98);
+}
+
+.btn-more[disabled]{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+/*=============== ANIMATION ===============*/
+.fade-in{
+  animation:fadeIn .35s ease both;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px);}
+  to{opacity:1;transform:translateY(0);}
+}
+/*================ SNOW FALL =================
+  Shared snowfall layer — keep this block identical in every stylesheet
+  (styles.css, pages.css, articles.css, prices.css, blogs.css).
+  Panels on the page carry an opaque #0B2962 base under their white tint,
+  so this layer always stays behind every element. */
+.snow-fall{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+.snowFlake{
+  position:absolute;
+  top:0;
+  color:#fff;
+  line-height:1;
+  user-select:none;
+  will-change:transform, opacity;
+  animation: fall linear forwards;
+}
+
+@keyframes fall{
+  0%   { transform: translate3d(0, -10vh, 0); opacity: 0; }
+  12%  { opacity: var(--flake-opacity, .7); }
+  85%  { opacity: var(--flake-opacity, .7); }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .snow-fall{ display:none; }
+}
+
+/*=============== NAV LINKS + MOBILE BOTTOM NAV ===============
+  Same menu as the home page: links on the right on desktop; on phones the
+  links hide, the logo centers and the fixed bottom icon bar takes over. */
+.nav__list{
+  display:flex;
+  align-items:center;
+  column-gap:3rem;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.nav__link{
+  font-family:'Joti One',serif;
+  font-size:1.05rem;
+  color:#fff;
+  text-decoration:none;
+  transition:opacity .2s ease;
+}
+.nav__link:hover{opacity:.8}
+
+.mobile-bottom-nav{display:none}
+
+@media screen and (max-width: 767px){
+  .nav{justify-content:center}
+  .nav__list{display:none}
+  .nav__logo{font-size:1.25rem}
+
+  .mobile-bottom-nav{
+    position:fixed;
+    bottom:1rem;
+    left:50%;
+    transform:translateX(-50%);
+    width:calc(100% - 2rem);
+    max-width:500px;
+    background: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), #0B2962;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 4px 30px rgba(0,0,0,0.1);
+    border-radius:.5rem;
+    padding:.75rem 1rem;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:999;
+  }
+  .mobile-bottom-nav a{color:#fff;font-size:1.5rem;text-decoration:none}
+}
+@media screen and (max-width: 767px){
+  .page{padding-bottom:7rem}
+}
